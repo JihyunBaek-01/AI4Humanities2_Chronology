@@ -99,20 +99,30 @@ explanation text in the page itself, outside the iframe.
   each work's title and its component story titles; a mention is a
   computational match, not proof that a record is about the work.
 
-### Why no letter text is included
+### Data protection and distribution
 
-The Complete Letters texts remain under copyright, so the letters
-collection must not be downloadable as a whole, on GitHub or anywhere
-else. This repository therefore contains no letter text and no letters
-dataset file at all — only the per-letter metadata listed above, with
-one archive link per letter. On the archive's own site, features that
-search inside letter texts run on a server that checks an access key
-and returns only a capped number of matched results, so the complete
-CSV is never sent to the browser. A static site cannot run that
-server check; the equivalent protection here is that the protected
-material is simply absent, and the record data that the page does
-load is split as described under "File structure", with no single
-file holding a whole collection.
+The distributed letter records contain metadata and individual
+source links rather than full letter transcriptions. The Complete
+Letters texts remain under copyright, so this repository contains
+no letter text and no letters dataset file at all, and the
+original source CSV files are excluded from the repository.
+
+The JSON files are separated by collection and five-year period
+for organizational and maintenance purposes. This separation is
+not an access-control mechanism: a static page must send the
+records it displays to the browser, so all client-side data
+remains accessible to users through their browsers. What the
+separation does guarantee is that no single file, and no link in
+the page source, offers a whole collection or the whole dataset
+as one download.
+
+Full-text letter search and restricted data access would require
+a server-side implementation. On the archive's own site, features
+that search inside letter texts run on a server that checks an
+access key and returns only a capped number of matched results,
+so the complete CSV is never sent to the browser. Any public
+deployment of this version should be subject to approval from
+the relevant data owners.
 
 ## Updating the data
 
@@ -142,15 +152,16 @@ does not contain a complete letters dataset.
 
 ## Known limitations
 
+- Timeline range: the timeline covers January 1819 to December 1886,
+  the full span of the records, so every record can be reached.
 - Work tags: eight work tags across seven letters come from the
   editor's narrative text rather than from the letters themselves.
   They are included in this version as computed, and are recorded
   here as a known limitation.
-- A static page must receive the records it displays, so the split
-  data files can be read individually in a browser. What the split
-  guarantees is that no single file — and no link in the page source —
-  offers a whole collection, the whole dataset, or any source CSV,
-  and that no letter text is present anywhere.
+- A static page must receive the records it displays, so the data
+  files can be read individually in a browser; the separation of
+  the data files is organizational, not an access control (see
+  "Data protection and distribution" above).
 
 ## Verification
 
