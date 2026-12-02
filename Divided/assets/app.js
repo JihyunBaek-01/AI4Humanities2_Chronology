@@ -13,7 +13,7 @@ let TOPIC_COUNTS={};
 const $=id=>document.getElementById(id);
 let center=372, span=MODE==='A'?144:312, query='', selected='';
 let activeTopic='';
-// Month index (0 = Nov 1819) as a UTC date at the start of that month.
+// Month index (0 = Jan 1819) as a UTC date at the start of that month.
 function monthDate(i){return new Date(Date.UTC(1819, i, 1))}
 // Keeps a number inside a range; used for the visible time window.
 function clamp(v,min,max){return Math.min(max,Math.max(min,v))}
@@ -304,7 +304,7 @@ $('timelineScroll').addEventListener('scroll',()=>{
 $('search').addEventListener('input',e=>{query=e.target.value.toLowerCase().trim();draw();jumpToFirstIfNoneShown()});
 // Work filter: buttons filter by precomputed mentions of each work and centre the timeline on its publication years.
 const TOPIC_DEFAULT='';
-const WORK_CENTERS={"Scenes of Clerical Life":456,"Adam Bede":474,"The Mill on the Floss":486,"Silas Marner":498,"Romola":516,"Felix Holt":558,"Middlemarch":624,"Daniel Deronda":678};
+const WORK_CENTERS={"Scenes of Clerical Life":468,"Adam Bede":486,"The Mill on the Floss":498,"Silas Marner":510,"Romola":528,"Felix Holt":570,"Middlemarch":636,"Daniel Deronda":690};
 const WORK_PERIODS={"Scenes of Clerical Life":"1857–1858","Adam Bede":"1859","The Mill on the Floss":"1860","Silas Marner":"1861","Romola":"1862–1863","Felix Holt":"1866","Middlemarch":"1871–1872","Daniel Deronda":"1876"};
 const WORK_WINDOWS={"Scenes of Clerical Life":[1856,1858],"Adam Bede":[1857,1859],"The Mill on the Floss":[1859,1860],"Silas Marner":[1860,1861],"Romola":[1861,1863],"Felix Holt":[1865,1866],"Middlemarch":[1869,1872],"Daniel Deronda":[1874,1876]};
 let SAME_PERIOD_COUNTS={};
