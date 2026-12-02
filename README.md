@@ -47,6 +47,24 @@ recomputes from the records.
 - One header comment per function; every comment in the code explains
   the code only.
 
+## Accessibility and responsive design
+
+- Each collection has its own colour and shape — circles for Life
+  Events, squares for Reading, diamonds for Letters — so the
+  collections differ by shape as well as colour.
+- Three background themes (warm cream, neutral white, soft sage
+  green) support different viewing preferences.
+- Controls are keyboard-accessible with visible focus indicators
+  and accessible names; search results and record counts are
+  announced through live status regions.
+- Record windows can be moved with the arrow keys on desktop and
+  return to a stacked layout on smaller screens.
+- Reduced-motion and forced-colours preferences are respected.
+
+These features are intended to improve accessibility. Formal WCAG
+conformance and comprehensive assistive-technology testing have
+not been established.
+
 ## File structure
 
 - `index.html` — page markup only. It loads the stylesheet and the
@@ -115,8 +133,10 @@ explanation text in the page itself, outside the iframe.
 The distributed letter records contain metadata and individual
 source links rather than full letter transcriptions. The Complete
 Letters texts remain under copyright, so this repository contains
-no letter text and no letters dataset file at all, and the
-original source CSV files are excluded from the repository.
+no letter text at all, and neither the original Complete Letters
+source dataset nor any other source CSV file is included; the
+distributed letter records are metadata and individual source
+links only.
 
 The JSON files are separated by collection and five-year period
 for organizational and maintenance purposes. This separation is
@@ -150,15 +170,18 @@ The application code does not need to change when the data changes.
      its Complete Letters URI and Title columns
    - `CrossLetters_Verified_updated_final_edit_JB_cleaned_again.csv`
    - `StuartLetters_with_Files.csv`
-2. Run `python3 tools/build_package.py --source-dir source_data --out .`
+2. Run `python3 tools/build_package.py --source-dir source_data --out build_output`
 3. The script re-points the letter links, refreshes the Life Events
    links and linked letter titles from the chronology, cleans the
    final record texts (source markup and the boilerplate demo note
    are removed at this stage, after every update), recomputes the
-   work counts, and rewrites the data shards and the manifest. If only
-   the data changed, only the files under `data/` differ afterwards.
-   The script stops with an error if a verified total (4,403 records,
-   961 Complete letter links, the Middlemarch counts) does not match.
+   work counts, and rewrites the data shards and the manifest. The
+   build regenerates the frontend files as well as the data, so
+   review the generated output in `build_output/` and replace the
+   current application files only after checking it, especially if
+   the frontend was modified independently. The script stops with
+   an error if a verified total (4,403 records, 961 Complete letter
+   links, the Middlemarch counts) does not match.
 
 ### Build notes
 
@@ -210,6 +233,10 @@ does not contain a complete letters dataset.
   record windows when the work selection changes.
 - The baseline validation values in the build script could move
   into a separate test file when the dataset changes.
+- Dataset-derived timeline boundaries: the axis range is fixed to
+  the current records' span (January 1819 to December 1886) in the
+  source; deriving it from the data at build time would ease
+  dataset updates.
 
 ## Verification
 
@@ -241,3 +268,7 @@ eight work buttons with the same-period toggle on and off, Reset
 view (the same-period toggle also returns to off), the
 record-window controls, the three themes, keyboard navigation, and
 a narrow mobile-width layout.
+
+These checks verify application behaviour and source-link
+rendering, not the historical accuracy of every source
+relationship or the availability of every external link.
