@@ -1,7 +1,7 @@
 'use strict';
 const MODE='A';
 const TYPES=[{id:'chronology',name:'Life Events',symbol:'●',color:'#785193'},{id:'reading',name:'Reading',symbol:'■',color:'#176F69'},{id:'letters',name:'Letters',symbol:'◆',color:'#B3512A'}];
-const START=Date.UTC(1820,0,1),END=Date.UTC(1881,0,1),MONTHS=732;
+const START=Date.UTC(1819,0,1),END=Date.UTC(1887,0,1),MONTHS=816;
 // Records provider: per-record metadata and archive item links.
 // Record shape: { id, type, date: Date, title, description, archiveUrl? }.
 // Shard row: [typeIndex, "YYYY-MM-DD", title, description, archiveUrl, "Work|Work", match detail, linked letter title].
@@ -11,10 +11,10 @@ let TOPIC_COUNTS={};
 
 // Shorthand for document.getElementById; used for every control lookup.
 const $=id=>document.getElementById(id);
-let center=360, span=MODE==='A'?144:312, query='', selected='';
+let center=372, span=MODE==='A'?144:312, query='', selected='';
 let activeTopic='';
 // Month index (0 = Nov 1819) as a UTC date at the start of that month.
-function monthDate(i){return new Date(Date.UTC(1820, i, 1))}
+function monthDate(i){return new Date(Date.UTC(1819, i, 1))}
 // Keeps a number inside a range; used for the visible time window.
 function clamp(v,min,max){return Math.min(max,Math.max(min,v))}
 // Start/end dates and start index of the currently visible time window.
@@ -248,7 +248,7 @@ function draw(clear=true){const [start,end,startIdx]=bounds();const min=start.ge
  if(!data.length){plot.append(node('p','empty','No results found in this range.'));continue}
  const grouping=(MODE==='A'&&!precise)?'bars':'clusters';
  if(grouping==='bars'){
-  const bins=new Map();for(const r of data){const key=(r.date.getUTCFullYear()-1820)*12+r.date.getUTCMonth();if(!bins.has(key))bins.set(key,[]);bins.get(key).push(r)}
+  const bins=new Map();for(const r of data){const key=(r.date.getUTCFullYear()-1819)*12+r.date.getUTCMonth();if(!bins.has(key))bins.set(key,[]);bins.get(key).push(r)}
   const maxCount=Math.max(1,...[...bins.values()].map(a=>a.length));
   for(const [key,group] of bins){const date=monthDate(key);const x=100*(date-min)/duration;const btn=node('button','bar');btn.type='button';btn.style.left=clamp(x,0,99.7)+'%';btn.style.width=Math.max(0.3,100/span*.82)+'%';btn.style.height=(9+Math.round(51*group.length/maxCount))+'px';btn.style.setProperty('--c',t.color);btn.title=`${group.length} ${t.name} records, ${pretty(date,true)}`;btn.setAttribute('aria-label',btn.title);btn.addEventListener('click',()=>showDetails(group,`${t.name} · ${pretty(date,true)}`));plot.append(btn)}
  }else{
@@ -271,7 +271,7 @@ $('earlier').onclick=()=>move(-Math.max(1,Math.ceil(span/4)));
 $('later').onclick=()=>move(Math.max(1,Math.ceil(span/4)));
 $('zoomin').onclick=()=>{span=Math.max(1,Math.round(span/2));draw()};
 $('zoomout').onclick=()=>{span=Math.min(MONTHS,span*2);draw()};
-$('reset').onclick=()=>{span=MODE==='A'?144:312;center=360;query='';$('search').value='';activeTopic='';document.querySelectorAll('[data-topic]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.topic==='')));$('topicSummary').textContent=TOPIC_DEFAULT;document.querySelectorAll('[data-filter]').forEach(e=>e.checked=true);draw()};
+$('reset').onclick=()=>{span=MODE==='A'?144:312;center=372;query='';$('search').value='';activeTopic='';document.querySelectorAll('[data-topic]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.topic==='')));$('topicSummary').textContent=TOPIC_DEFAULT;document.querySelectorAll('[data-filter]').forEach(e=>e.checked=true);draw()};
 /* Native horizontal scrollbar: its thumb width reflects the visible period.
    Scroll position represents the start month of the currently rendered range. */
 let syncingTimelineScroll=false;
@@ -312,7 +312,7 @@ let samePeriod=false;
 // Whether a record belongs to the selected work: it mentions the work, or (with the toggle on) its date falls in the work's writing-to-publication period.
 function topicMatches(r){if(!activeTopic)return true;if(r.topics.includes(activeTopic))return true;if(!samePeriod)return false;const w=WORK_WINDOWS[activeTopic];return !!w&&r.date.getUTCFullYear()>=w[0]&&r.date.getUTCFullYear()<=w[1];}
 // Selects a work (or All works), updates the buttons, and recentres the timeline on its publication years.
-function setTopic(name){activeTopic=name;document.querySelectorAll('[data-topic]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.topic===name)));const s=$('topicSummary');if(!name){s.textContent=TOPIC_DEFAULT;center=360;}else{const c=TOPIC_COUNTS[name];const p=SAME_PERIOD_COUNTS[name];if(samePeriod){s.textContent='Work \u201C'+name+'\u201D ('+WORK_PERIODS[name]+'): '+(c[0]+p[0])+' Life Events \u00B7 '+(c[1]+p[1])+' Reading \u00B7 '+(c[2]+p[2])+' Letters \u2014 '+c[0]+'/'+c[1]+'/'+c[2]+' mention it, and '+p[0]+'/'+p[1]+'/'+p[2]+' more are from its writing-to-publication period ('+WORK_WINDOWS[name][0]+'\u2013'+WORK_WINDOWS[name][1]+') without mentioning it. The view is centred on its publication years.';}else{s.textContent='Work \u201C'+name+'\u201D ('+WORK_PERIODS[name]+'): '+c[0]+' Life Events \u00B7 '+c[1]+' Reading \u00B7 '+c[2]+' Letters mention it across the whole timeline. The view is centred on its publication years.';}if(WORK_CENTERS[name])center=WORK_CENTERS[name];}draw();jumpToFirstIfNoneShown()}
+function setTopic(name){activeTopic=name;document.querySelectorAll('[data-topic]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.topic===name)));const s=$('topicSummary');if(!name){s.textContent=TOPIC_DEFAULT;center=372;}else{const c=TOPIC_COUNTS[name];const p=SAME_PERIOD_COUNTS[name];if(samePeriod){s.textContent='Work \u201C'+name+'\u201D ('+WORK_PERIODS[name]+'): '+(c[0]+p[0])+' Life Events \u00B7 '+(c[1]+p[1])+' Reading \u00B7 '+(c[2]+p[2])+' Letters \u2014 '+c[0]+'/'+c[1]+'/'+c[2]+' mention it, and '+p[0]+'/'+p[1]+'/'+p[2]+' more are from its writing-to-publication period ('+WORK_WINDOWS[name][0]+'\u2013'+WORK_WINDOWS[name][1]+') without mentioning it. The view is centred on its publication years.';}else{s.textContent='Work \u201C'+name+'\u201D ('+WORK_PERIODS[name]+'): '+c[0]+' Life Events \u00B7 '+c[1]+' Reading \u00B7 '+c[2]+' Letters mention it across the whole timeline. The view is centred on its publication years.';}if(WORK_CENTERS[name])center=WORK_CENTERS[name];}draw();jumpToFirstIfNoneShown()}
 document.querySelectorAll('[data-topic]').forEach(b=>b.addEventListener('click',()=>setTopic(b.dataset.topic)));
 $('samePeriodToggle').addEventListener('change',e=>{samePeriod=e.target.checked;setTopic(activeTopic);});
 // After a search or work change, moves the window to the first matching record when the current window shows none of the matches.
@@ -324,12 +324,12 @@ function jumpToFirstIfNoneShown(){
  const [start,end]=bounds();const min=start.getTime(),max=end.getTime();
  if(matching.some(r=>r.date.getTime()>=min&&r.date.getTime()<max))return;
  const found=matching.sort((a,b)=>a.date-b.date)[0];
- center=clamp((found.date.getUTCFullYear()-1820)*12+found.date.getUTCMonth(),0,MONTHS);draw();
+ center=clamp((found.date.getUTCFullYear()-1819)*12+found.date.getUTCMonth(),0,MONTHS);draw();
 }
 $('jumpToMatch').addEventListener('click',()=>{
  const active=new Set([...document.querySelectorAll('[data-filter]:checked')].map(e=>e.dataset.filter));
  const found=records.filter(r=>active.has(r.type)&&topicMatches(r)&&[r.title,r.description,r.dstr,typeOf(r.type).name,r.topics.join(' '),r.matchDetail].join(' ').toLowerCase().includes(query)).sort((a,b)=>a.date-b.date)[0];
- if(!found)return;center=clamp((found.date.getUTCFullYear()-1820)*12+found.date.getUTCMonth(),0,MONTHS);draw();
+ if(!found)return;center=clamp((found.date.getUTCFullYear()-1819)*12+found.date.getUTCMonth(),0,MONTHS);draw();
  $('chartViewport').focus({preventScroll:true});
 });
 document.querySelectorAll('[data-filter]').forEach(e=>e.addEventListener('change',()=>draw()));
