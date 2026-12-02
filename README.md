@@ -1,5 +1,6 @@
 # Explore by Work — Interactive Timeline
-Live page: https://jihyunbaek-01.github.io/AI4Humanities2_Chronology/Divided/
+
+**Live page:** https://jihyunbaek-01.github.io/AI4Humanities2_Chronology/Divided/
 
 A comparative timeline of George Eliot's life events, reading, and letters
 that can be filtered by one of eight major works (Scenes of Clerical Life,
@@ -141,8 +142,6 @@ does not contain a complete letters dataset.
 
 ## Known limitations
 
-- Timeline range: the timeline covers January 1819 to December 1886,
-  the full span of the records, so every record can be reached.
 - Work tags: eight work tags across seven letters come from the
   editor's narrative text rather than from the letters themselves.
   They are included in this version as computed, and are recorded
