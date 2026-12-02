@@ -146,9 +146,8 @@ does not contain a complete letters dataset.
 
 ## Known limitations
 
-- Timeline range: the timeline covers January 1820 to December 1880,
-  so three records fall outside it and cannot be reached from the
-  timeline (two records from 1819 and one record from 1886).
+- Timeline range: the timeline covers January 1819 to December 1886,
+  the full span of the records, so every record can be reached.
 - Work tags: eight work tags across seven letters come from the
   editor's narrative text rather than from the letters themselves.
   They are included in this version as computed, and are recorded
