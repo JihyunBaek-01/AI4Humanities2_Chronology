@@ -1,0 +1,129 @@
+{
+ "shards": [
+  "data/letters-1835.json",
+  "data/letters-1840.json",
+  "data/letters-1845.json",
+  "data/letters-1850.json",
+  "data/letters-1855.json",
+  "data/letters-1860.json",
+  "data/letters-1865.json",
+  "data/letters-1870.json",
+  "data/letters-1875.json",
+  "data/letters-1880.json",
+  "data/letters-1885.json",
+  "data/life-1815.json",
+  "data/life-1820.json",
+  "data/life-1825.json",
+  "data/life-1830.json",
+  "data/life-1835.json",
+  "data/life-1840.json",
+  "data/life-1845.json",
+  "data/life-1850.json",
+  "data/life-1855.json",
+  "data/life-1860.json",
+  "data/life-1865.json",
+  "data/life-1870.json",
+  "data/life-1875.json",
+  "data/life-1880.json",
+  "data/reading-1825.json",
+  "data/reading-1835.json",
+  "data/reading-1840.json",
+  "data/reading-1845.json",
+  "data/reading-1850.json",
+  "data/reading-1855.json",
+  "data/reading-1860.json",
+  "data/reading-1865.json",
+  "data/reading-1870.json",
+  "data/reading-1875.json",
+  "data/reading-1880.json"
+ ],
+ "topicCounts": {
+  "Scenes of Clerical Life": [
+   42,
+   8,
+   34
+  ],
+  "Adam Bede": [
+   11,
+   11,
+   80
+  ],
+  "The Mill on the Floss": [
+   4,
+   3,
+   20
+  ],
+  "Silas Marner": [
+   2,
+   1,
+   19
+  ],
+  "Romola": [
+   60,
+   4,
+   45
+  ],
+  "Felix Holt": [
+   6,
+   1,
+   24
+  ],
+  "Middlemarch": [
+   97,
+   5,
+   58
+  ],
+  "Daniel Deronda": [
+   71,
+   1,
+   25
+  ]
+ },
+ "samePeriodCounts": {
+  "Scenes of Clerical Life": [
+   236,
+   204,
+   53
+  ],
+  "Adam Bede": [
+   307,
+   100,
+   60
+  ],
+  "The Mill on the Floss": [
+   187,
+   27,
+   75
+  ],
+  "Silas Marner": [
+   157,
+   96,
+   61
+  ],
+  "Romola": [
+   158,
+   126,
+   60
+  ],
+  "Felix Holt": [
+   135,
+   41,
+   32
+  ],
+  "Middlemarch": [
+   238,
+   74,
+   48
+  ],
+  "Daniel Deronda": [
+   193,
+   26,
+   63
+  ]
+ },
+ "totals": {
+  "life": 2506,
+  "reading": 921,
+  "letters": 976
+ }
+}
